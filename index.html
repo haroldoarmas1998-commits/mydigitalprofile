@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aldo Armas | Digital Creator</title>
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-color: #0b0d12;
+      --card-bg: rgba(18, 22, 31, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary-glow: #00f2fe;
+      --secondary-glow: #4facfe;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent-color: #00f2fe;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+      background-image: 
+        radial-gradient(circle at 20% 20%, rgba(0, 242, 254, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(79, 172, 254, 0.12) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5),
+                  0 0 40px rgba(0, 242, 254, 0.05);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top accent bar */
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-glow), var(--secondary-glow));
+    }
+
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(0,242,254,0.2), rgba(79,172,254,0.2));
+      border: 2px solid var(--primary-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+    }
+
+    .profile-avatar i {
+      font-size: 2.5rem;
+      color: var(--primary-glow);
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.25rem;
+      background: linear-gradient(180deg, #ffffff, #d1d5db);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--primary-glow);
+      background: rgba(0, 242, 254, 0.08);
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 242, 254, 0.2);
+      margin-bottom: 2rem;
+    }
+
+    /* Action Links Section */
+    .contact-actions {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .action-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    /* Primary highlight for Add Contact */
+    .action-btn.primary {
+      background: linear-gradient(135deg, rgba(0,242,254,0.2), rgba(79,172,254,0.2));
+      border-color: var(--primary-glow);
+      color: #fff;
+    }
+
+    .action-btn:hover {
+      background: rgba(0, 242, 254, 0.2);
+      border-color: var(--primary-glow);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 242, 254, 0.25);
+    }
+
+    .action-btn i {
+      color: var(--primary-glow);
+    }
+
+    /* Services Section */
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .services-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .service-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--card-border);
+      padding: 1rem;
+      border-radius: 14px;
+      text-align: left;
+      transition: all 0.3s ease;
+    }
+
+    .service-card:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--primary-glow);
+      flex-shrink: 0;
+    }
+
+    .service-info h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .service-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Social / Quick Links */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .social-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      color: var(--primary-glow);
+      border-color: var(--primary-glow);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 242, 254, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Profile Header -->
+    <div class="profile-avatar">
+      <i class="fa-solid fa-bolt"></i>
+    </div>
+    <h1>Aldo Armas</h1>
+    <span class="badge">Digital Creator</span>
+
+    <!-- Direct Action Hooks -->
+    <div class="contact-actions">
+      <!-- Instant VCard Save Trigger -->
+      <a href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0AVERSION%3A3.0%0AN%3AArmas%3BAldo%3B%3B%3B%0AFN%3AAldo%20Armas%0ATITLE%3ADigital%20Creator%0ATEL%3BTYPE%3DCELL%3A%2B15132525964%0AEMAIL%3Aaldoarmas1998%40gmail.com%0AEND%3AVCARD" download="Aldo_Armas.vcf" class="action-btn primary">
+        <i class="fa-solid fa-user-plus"></i> Add Contact
+      </a>
+      <a href="mailto:aldoarmas1998@gmail.com" class="action-btn">
+        <i class="fa-solid fa-envelope"></i> Email Me
+      </a>
+    </div>
+
+    <!-- Services Offered -->
+    <div class="section-title">What I Do</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <div class="service-info">
+          <h3>Content Creation</h3>
+          <p>High-impact media production and brand storytelling.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-bullhorn"></i></div>
+        <div class="service-info">
+          <h3>Digital Strategy</h3>
+          <p>Targeted marketing, brand positioning & scale.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+        <div class="service-info">
+          <h3>Creative Direction</h3>
+          <p>End-to-end management for modern web & media builds.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social Footprint -->
+    <div class="social-links">
+      <a href="#" class="social-icon" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" class="social-icon" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      <a href="#" class="social-icon" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" class="social-icon" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+  </div>
+
+</body>
+</html>
